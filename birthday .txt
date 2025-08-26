@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday 🎂</title>
+  <style>
+    body {
+      text-align: center;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+    h1 {
+      color: #ff0066;
+      font-size: 55px;
+      margin-top: 30px;
+      text-shadow: 2px 2px #fff;
+    }
+    .cake {
+      font-size: 120px;
+      cursor: pointer;
+      margin: 40px 0;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      background: #ff0066;
+      color: white;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Happy Birthday Hirva 🎉</h1>
+  <p>Click the cake to blow candles 🕯️ and cut 🍰</p>
+
+  <div class="cake" id="cake">🎂</div>
+
+  <!-- Birthday Song -->
+  <audio id="song" autoplay loop>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/ImperialMarch60.wav" type="audio/wav">
+  </audio>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    const cake = document.getElementById("cake");
+    let step = 0;
+
+    cake.addEventListener("click", () => {
+      if (step === 0) {
+        cake.innerHTML = "🎂🕯️"; // show candles
+        alert("Blow the candles! 🕯️✨");
+        step++;
+      } else if (step === 1) {
+        cake.innerHTML = "🍰"; // cake cut
+        alert("Cake cut! 🍰🎉");
+        step++;
+      }
+    });
+
+    // Confetti animation
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let W = window.innerWidth;
+    let H = window.innerHeight;
+    canvas.width = W;
+    canvas.height = H;
+
+    const particles = [];
+    for (let i = 0; i < 150; i++) {
+      particles.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 4 + 1,
+        d: Math.random() * 150
+      });
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255, 182, 193, 0.8)";
+      ctx.beginPath();
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        ctx.moveTo(p.x, p.y);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2, true);
+      }
+      ctx.fill();
+      update();
+    }
+
+    let angle = 0;
+    function update() {
+      angle += 0.01;
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.y += Math.cos(angle + p.d) + 1 + p.r / 2;
+        p.x += Math.sin(angle) * 2;
+
+        if (p.y > H) {
+          particles[i] = {x: Math.random() * W, y: 0, r: p.r, d: p.d};
+        }
+      }
+    }
+
+    setInterval(draw, 20);
+
+    // Resize canvas on window resize
+    window.addEventListener("resize", () => {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W;
+      canvas.height = H;
+    });
+  </script>
+</body>
+</html>
